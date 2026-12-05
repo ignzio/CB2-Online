@@ -16,7 +16,16 @@ This checkout stores the website under `cb2-viewer/docs/`, not the repository-ro
 
 ## Search visibility
 
-The canonical address is `https://ignaziogandolfo.dev/CB2-Online/` (the GitHub Pages address redirects there). If the domain changes, update the canonical URL, Open Graph URLs and structured data in `index.html`, and the URL in `sitemap.xml`. After deploying, confirm that both the page and `https://ignaziogandolfo.dev/CB2-Online/sitemap.xml` return HTTP 200; the sitemap returned 404 when checked on 26 November 2026. Verify the site in Google Search Console, submit that sitemap URL and use URL Inspection to request indexing. A sitemap can also be advertised in the domain's root `robots.txt`, if you control that file; a `robots.txt` inside `/CB2-Online/` will not control the domain. Search engines decide when to index and rank the site, so these changes do not guarantee a particular ranking.
+The canonical address is `https://ignaziogandolfo.dev/CB2-Online/` (the GitHub Pages address redirects there). If the domain changes, update the canonical URL, Open Graph URLs and structured data in `index.html`, and the URL in `sitemap.xml`. Confirm that both the page and `https://ignaziogandolfo.dev/CB2-Online/sitemap.xml` return HTTP 200; both did when checked on 5 December 2026. The domain's `robots.txt` allows crawling, but its advertised domain sitemap does not include CB2-Online. Submit the project sitemap directly in Search Console, or add the project URL to the domain sitemap in the portfolio repository. A `robots.txt` inside `/CB2-Online/` will not control the domain.
+
+### Google Search Console setup
+
+1. Add a **URL-prefix property** for `https://ignaziogandolfo.dev/CB2-Online/` in [Search Console](https://search.google.com/search-console/welcome).
+2. For the HTML-file verification supplied for this site, publish `google4017867bba3736ce.html` alongside `index.html`. Verify that `https://ignaziogandolfo.dev/CB2-Online/google4017867bba3736ce.html` returns HTTP 200 with `google-site-verification: google4017867bba3736ce.html`, then click **Verify**. Keep this file published after verification.
+3. Under **Sitemaps**, submit `https://ignaziogandolfo.dev/CB2-Online/sitemap.xml`.
+4. Under **URL Inspection**, inspect `https://ignaziogandolfo.dev/CB2-Online/`, run **Test live URL**, and choose **Request indexing** if offered. If Google reports an exclusion, use its exact reason to diagnose it.
+
+Search results from other search engines do not confirm Google indexing. Search Console distinguishes an unindexed page from an indexed page that ranks poorly. Indexing requests are not guarantees of inclusion or ranking; repeated requests do not speed up crawling. The website's Search Console property also does not control indexing of the GitHub repository.
 
 Where everything lives:
 
